@@ -266,8 +266,19 @@ const FontLink = () => (
     .exp-top { display: flex; align-items: flex-start; gap: 1.2rem; margin-bottom: 1.2rem; }
     .company-logo { width: 72px; height: 72px; border-radius: 8px; object-fit: contain; background: rgb(252, 245, 245); border: 1px solid rgba(255,255,255,0.1); padding: 6px; flex-shrink: 0; }
     .company-logo-placeholder { width: 52px; height: 52px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; background: rgba(212,168,83,0.1); border: 1px solid rgba(212,168,83,0.2); flex-shrink: 0; }
-    .exp-badge { display: inline-flex; align-items: center; background: rgba(212,168,83,0.1); border: 1px solid rgba(212,168,83,0.2); padding: 0.25rem 0.75rem; font-family: var(--ff-m); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
-    .exp-role { font-family: var(--ff-h); font-size: 1.6rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.2rem; }
+    .exp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  font-family: var(--ff-m);
+  font-size: 1rem; /* increased size */
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+  background: none;
+  border: none;
+}    .exp-role { font-family: var(--ff-h); font-size: 1.6rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.2rem; }
     .exp-co { font-size: 0.86rem; color: var(--text2); }
     .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
     .exp-bullets li { font-size: 0.88rem; color: var(--text2); padding-left: 1.4rem; position: relative; line-height: 1.7; }
@@ -301,6 +312,114 @@ const FontLink = () => (
     .proj-gh { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.1); color: var(--text2); text-decoration: none; font-size: 1rem; transition: all 0.25s; }
     .proj-gh:hover { border-color: var(--gold); color: var(--gold); }
     .proj-bdg { font-family: var(--ff-m); font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold2); border: 1px solid rgba(212,168,83,0.2); padding: 0.28rem 0.6rem; background: rgba(212,168,83,0.08); text-align: center; }
+
+
+ @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap');
+
+        .ps-section {
+          padding: 7rem 0 8rem;
+          background: var(--sec-alt-bg, #09090b);
+          position: relative;
+        }
+        .ps-inner { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+
+        .ps-eyebrow {
+          font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+          color: #6366f1; font-weight: 500; margin-bottom: 12px;
+        }
+        .ps-headline {
+          font-family: 'DM Serif Display', serif;
+          font-size: clamp(28px, 4vw, 42px); color: #fafafa;
+          line-height: 1.1; margin-bottom: 8px;
+        }
+        .ps-headline em { font-style: italic; color: #818cf8; }
+        .ps-subhead { font-size: 13px; color: #52525b; line-height: 1.6; margin-bottom: 44px; }
+
+        .ps-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 44px; }
+        .ps-fil {
+          display: flex; align-items: center; gap: 7px; padding: 7px 16px;
+          border-radius: 100px; border: 1px solid rgba(255,255,255,.08);
+          background: rgba(255,255,255,.03); color: #71717a;
+          font-size: 12px; font-weight: 500; cursor: pointer;
+          transition: all .2s; letter-spacing: .02em;
+        }
+        .ps-fil:hover { background: rgba(255,255,255,.06); color: #a1a1aa; }
+        .ps-fil .ps-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+        .ps-fil.ps-active-all { background: rgba(99,102,241,.1); border-color: rgba(99,102,241,.3); color: #fafafa; }
+        .ps-fil.ps-active-ml  { background: rgba(16,185,129,.08); border-color: rgba(16,185,129,.25); color: #fafafa; }
+        .ps-fil.ps-active-ap  { background: rgba(59,130,246,.08); border-color: rgba(59,130,246,.25); color: #fafafa; }
+        .ps-fil.ps-active-wd  { background: rgba(249,115,22,.08); border-color: rgba(249,115,22,.25); color: #fafafa; }
+
+        .ps-group { margin-bottom: 48px; }
+        .ps-grp-hdr { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+        .ps-grp-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .ps-grp-name { font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: #3f3f46; font-weight: 600; }
+        .ps-grp-rule { flex: 1; height: 1px; background: rgba(255,255,255,.05); }
+
+        .ps-card {
+          display: grid; grid-template-columns: 4px 1fr;
+          background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.07);
+          border-radius: 14px; margin-bottom: 12px; overflow: hidden;
+          transition: border-color .25s, background .25s, transform .22s;
+        }
+        .ps-card:hover { background: rgba(255,255,255,.04); transform: translateY(-1px); }
+        .ps-card-ml:hover { border-color: rgba(16,185,129,.2); }
+        .ps-card-ap:hover { border-color: rgba(59,130,246,.2); }
+        .ps-card-wd:hover { border-color: rgba(249,115,22,.2); }
+
+        .ps-accent { align-self: stretch; }
+        .ps-accent-ml { background: linear-gradient(180deg,#10b981,rgba(16,185,129,.1)); }
+        .ps-accent-ap { background: linear-gradient(180deg,#3b82f6,rgba(59,130,246,.1)); }
+        .ps-accent-wd { background: linear-gradient(180deg,#f97316,rgba(249,115,22,.1)); }
+
+        .ps-body { padding: 22px 22px 22px 20px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: start; }
+        .ps-left { min-width: 0; }
+
+        .ps-meta-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .ps-num { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.15); letter-spacing: .05em; }
+        .ps-sep { width: 20px; height: 1px; background: rgba(255,255,255,.08); }
+        .ps-cat-lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: .14em; font-weight: 600; }
+        .ps-lbl-ml { color: #34d399; }
+        .ps-lbl-ap { color: #60a5fa; }
+        .ps-lbl-wd { color: #fb923c; }
+
+        .ps-title { font-family: 'DM Serif Display', serif; font-size: 20px; color: #fafafa; line-height: 1.2; margin-bottom: 8px; }
+        .ps-desc { font-size: 12.5px; color: #52525b; line-height: 1.7; margin-bottom: 14px; max-width: 520px; }
+
+        .ps-pts { list-style: none; display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px; }
+        .ps-pts li { font-size: 12px; color: #71717a; padding-left: 14px; position: relative; line-height: 1.55; }
+        .ps-pts li::before { content: "›"; position: absolute; left: 0; font-size: 13px; }
+        .ps-pts-ml li::before { color: #10b981; }
+        .ps-pts-ap li::before { color: #3b82f6; }
+        .ps-pts-wd li::before { color: #f97316; }
+
+        .ps-stack-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+        .ps-stack-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: #3f3f46; font-weight: 600; margin-right: 3px; }
+        .ps-tag { font-size: 11px; padding: 3px 9px; border-radius: 5px; font-weight: 500; font-family: 'SF Mono','Fira Code',monospace; }
+        .ps-tag-ml { background: rgba(16,185,129,.07); border: 1px solid rgba(16,185,129,.15); color: #34d399; }
+        .ps-tag-ap { background: rgba(59,130,246,.07); border: 1px solid rgba(59,130,246,.15); color: #60a5fa; }
+        .ps-tag-wd { background: rgba(249,115,22,.07); border: 1px solid rgba(249,115,22,.15); color: #fb923c; }
+
+        .ps-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; padding-top: 2px; min-width: 90px; }
+        .ps-gh-btn {
+          display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: #52525b;
+          text-decoration: none; border: 1px solid rgba(255,255,255,.08); border-radius: 8px;
+          padding: 6px 12px; transition: all .2s; white-space: nowrap;
+        }
+        .ps-gh-btn:hover { color: #d4d4d8; border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.05); }
+        .ps-badge {
+          font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+          text-align: center; line-height: 1.35; padding: 6px 10px; border-radius: 8px;
+        }
+        .ps-badge-ml { background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.2); color: #34d399; }
+        .ps-badge-ap { background: rgba(59,130,246,.08); border: 1px solid rgba(59,130,246,.2); color: #60a5fa; }
+
+        @media (max-width: 560px) {
+          .ps-body { grid-template-columns: 1fr; }
+          .ps-right { flex-direction: row; align-items: center; }
+        }
+
 
     /* ─── CERTIFICATIONS ─── */
     .cert-cats { display: flex; flex-direction: column; gap: 3rem; }
@@ -460,6 +579,102 @@ const FontLink = () => (
   `}</style>
 );
 
+const CATS = [
+  { id: "all", cls: "all", label: "All Work", dot: "#6366f1" },
+  { id: "ml", cls: "ml", label: "Machine Learning", dot: "#10b981" },
+  { id: "ap", cls: "ap", label: "Anaplan", dot: "#3b82f6" },
+  { id: "wd", cls: "wd", label: "Web Dev", dot: "#f97316" },
+];
+
+const GROUPS = [
+  {
+    id: "ml", label: "Machine Learning", dot: "#10b981",
+    projects: [
+      {
+        n: "01", cat: "ml", label: "Deep Learning · Security",
+        title: "Facial Authentication System",
+        desc: "Production-grade facial authentication pipeline with multi-layered anti-spoofing. Combines MTCNN detection with InceptionResnetV1 deep feature extraction, resisting photo and video replay attacks.",
+        pts: ["InceptionResnetV1 & MTCNN with TensorFlow anti-spoofing against replay attacks", "Encrypted face embeddings in MongoDB Atlas for privacy-safe identity storage", "Registration, login & OTP-based multi-factor authentication", "Peer-reviewed & published in IJSRD Vol.13, 2025"],
+        tech: ["Python", "TensorFlow", "MTCNN", "InceptionResnetV1", "MongoDB", "Flask"],
+        gh: "https://github.com/Janhavipatil2004", badge: "Published\nIJSRD",
+      },
+      {
+        n: "02", cat: "ml", label: "Computer Vision · AgriTech",
+        title: "LeafLens — Crop Disease Detection",
+        desc: "CNN-powered crop leaf disease detection helping farmers identify plant diseases early and receive targeted treatment recommendations via an intuitive Flask web app.",
+        pts: ["Custom CNN for multi-class crop disease classification", "Treatment recommendation engine tied to detected disease categories", "Deployed as Flask web app with clean HTML/CSS frontend"],
+        tech: ["Python", "CNN", "TensorFlow", "Flask", "HTML/CSS"],
+        gh: "https://github.com/Janhavipatil2004",
+      },
+    ],
+  },
+  {
+    id: "ap", label: "Anaplan", dot: "#3b82f6",
+    projects: [
+      {
+        n: "03", cat: "ap", label: "Enterprise Planning · Anaplan",
+        title: "Supply Chain Planning Model",
+        desc: "End-to-end Anaplan model covering demand forecasting, inventory planning, and distribution with full NUX pages built for planners and demand managers.",
+        pts: ["Modules for demand forecasting, inventory planning & distribution", "Lists, hierarchies, saved views, import/export actions", "NUX pages with forecasting override functionality"],
+        tech: ["Anaplan", "Supply Chain", "NUX Pages", "Data Modeling", "Hierarchies"],
+        badge: "Anaplan\nLevel 2",
+      },
+    ],
+  },
+  {
+    id: "wd", label: "Web Dev", dot: "#f97316",
+    projects: [
+      {
+        n: "04", cat: "wd", label: "Full Stack · Restaurant",
+        title: "Restaurant — At Your Service",
+        desc: "Full-stack restaurant web experience with dynamic menu browsing, real-time table reservations, and online ordering. Designed for a seamless journey from browsing dishes to booking a seat.",
+        pts: ["Dynamic menu with category filtering and item detail modals", "Real-time table reservation with time-slot availability", "Cart management, order placement & order summary view", "Responsive design optimized for mobile and desktop"],
+        tech: ["React", "Node.js", "Express", "MongoDB", "CSS3", "REST API"],
+        gh: "https://github.com/Janhavipatil2004",
+      },
+    ],
+  },
+];
+
+function ProjectCard({ p }) {
+  const c = p.cat;
+  return (
+    <div className={`ps-card ps-card-${c}`} data-cat={c}>
+      <div className={`ps-accent ps-accent-${c}`} />
+      <div className="ps-body">
+        <div className="ps-left">
+          <div className="ps-meta-row">
+            <span className="ps-num">{p.n}</span>
+            <span className="ps-sep" />
+            <span className={`ps-cat-lbl ps-lbl-${c}`}>{p.label}</span>
+          </div>
+          <div className="ps-title">{p.title}</div>
+          <div className="ps-desc">{p.desc}</div>
+          <ul className={`ps-pts ps-pts-${c}`}>
+            {p.pts.map((pt, i) => <li key={i}>{pt}</li>)}
+          </ul>
+          <div className="ps-stack-row">
+            <span className="ps-stack-lbl">Stack</span>
+            {p.tech.map(t => <span key={t} className={`ps-tag ps-tag-${c}`}>{t}</span>)}
+          </div>
+        </div>
+        <div className="ps-right">
+          {p.gh && (
+            <a href={p.gh} target="_blank" rel="noreferrer" className="ps-gh-btn">
+              GitHub ↗
+            </a>
+          )}
+          {p.badge && (
+            <div className={`ps-badge ps-badge-${c}`} style={{ whiteSpace: "pre-line" }}>
+              {p.badge}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ─── Particles Canvas ─── */
 function ParticlesBg() {
   const canvasRef = useRef(null);
@@ -554,7 +769,7 @@ const SKILL_ICONS = {
     "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
 
   "C":
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/C_Programming_Language.svg/500px-C_Programming_Language.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/C_Programming_Language.svg/500px-C_Programming_Language.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
 
   "React.js":
     "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
@@ -606,31 +821,31 @@ const SKILL_ICONS = {
 };
 
 const SKILL_TABS = {
- All: [
-  { name: "C++", pct: 85 },
-  { name: "Python", pct: 75 },
-  { name: "SQL", pct: 80 },
-  { name: "C", pct: 72 },
+  All: [
+    { name: "C++", pct: 85 },
+    { name: "Python", pct: 75 },
+    { name: "SQL", pct: 80 },
+    { name: "C", pct: 72 },
 
-  { name: "React.js", pct: 78 },
-  { name: "Flask", pct: 70 },
+    { name: "React.js", pct: 78 },
+    { name: "Flask", pct: 70 },
 
-  { name: "Machine Learning", pct: 78 },
-  { name: "Deep Learning", pct: 75 },
-  { name: "TensorFlow", pct: 72 },
+    { name: "Machine Learning", pct: 78 },
+    { name: "Deep Learning", pct: 75 },
+    { name: "TensorFlow", pct: 72 },
 
-  { name: "MongoDB", pct: 70 },
-  { name: "MongoDB Atlas", pct: 72 },
-  { name: "MySQL", pct: 80 },
-  { name: "Microsoft SQL Server", pct: 75 },
+    { name: "MongoDB", pct: 70 },
+    { name: "MongoDB Atlas", pct: 72 },
+    { name: "MySQL", pct: 80 },
+    { name: "Microsoft SQL Server", pct: 75 },
 
-  { name: "Anaplan", pct: 80 },
+    { name: "Anaplan", pct: 80 },
 
-  { name: "Git", pct: 78 },
-  { name: "GitHub", pct: 78 },
-  { name: "VS Code", pct: 85 },
-  { name: "Jupyter", pct: 80 },
-],
+    { name: "Git", pct: 78 },
+    { name: "GitHub", pct: 78 },
+    { name: "VS Code", pct: 85 },
+    { name: "Jupyter", pct: 80 },
+  ],
 
   "Web Dev": [
     { name: "React.js", pct: 78 },
@@ -701,6 +916,8 @@ export default function Portfolio() {
   const [mobOpen, setMobOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("All");
   const [sendLabel, setSendLabel] = useState("Send Message");
+  const [active, setActive] = useState("all");
+  const visible = active === "all" ? GROUPS : GROUPS.filter(g => g.id === active);
 
   useReveal();
   useSkillBars();
@@ -761,7 +978,7 @@ export default function Portfolio() {
               <button className="btn-outline" onClick={() => scrollTo("contact")}>Let's Talk</button>
             </div>
           </div>
-       
+
         </div>
         <div className="scroll-hint">Scroll</div>
       </section>
@@ -779,8 +996,7 @@ export default function Portfolio() {
               <p>My internships at <strong>BARC Tarapur</strong> and <strong>NPCIL</strong> gave me hands-on exposure to production systems — secure web applications, REST API integrations, and enterprise-grade complaint management workflows.</p>
               <p>I'm also an <strong>Anaplan Certified Professional Model Builder</strong> — trained in The Anaplan Way — with practical experience building multi-dimensional supply chain and sales forecasting models.</p>
               <div className="about-chips">
-                <div className="chip"><strong>Degree</strong>B.Tech — CST, UMIT</div>
-                <div className="chip"><strong>Location</strong>Palghar, Maharashtra</div>
+                <div className="chip"><strong>Degree</strong>B.Tech — Computer Science & Technology</div>
                 <div className="chip"><strong>GitHub</strong><a href="https://github.com/Janhavipatil2004" target="_blank">Janhavipatil2004 ↗</a></div>
                 <div className="chip"><strong>LinkedIn</strong><a href="https://www.linkedin.com/in/janhavi-patil-795b21223" target="_blank">janhavi-patil ↗</a></div>
               </div>
@@ -828,9 +1044,9 @@ export default function Portfolio() {
                   <img className="skill-icon" src={SKILL_ICONS[sk.name]} alt={sk.name} onError={e => { e.target.style.display = "none"; }} />
                 )}
                 <div className="skill-name">{sk.name}</div>
-                <div className="sk-bar"><div className="sk-fill" data-w={sk.pct} />
+                {/* <div className="sk-bar"><div className="sk-fill" data-w={sk.pct} />
                 </div>
-                <div className="skill-lv">{sk.pct}%</div>
+                <div className="skill-lv">{sk.pct}%</div> */}
               </TiltCard>
             ))}
           </div>
@@ -849,11 +1065,11 @@ export default function Portfolio() {
             {/* BARC */}
             <div className="glass exp-card reveal">
               <div className="exp-top">
-               <img
-  src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Bhabha_Atomic_Research_Centre_Logo.png/1280px-Bhabha_Atomic_Research_Centre_Logo.png"
-  alt="BARC Logo"
-  className="company-logo"
-/>
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Bhabha_Atomic_Research_Centre_Logo.png/1280px-Bhabha_Atomic_Research_Centre_Logo.png"
+                  alt="BARC Logo"
+                  className="company-logo"
+                />
                 <div>
                   <div className="exp-badge">Internship · Feb – Apr 2025</div>
                   <div className="exp-role">Bhabha Atomic Research Centre (BARC) — Tarapur</div>
@@ -872,11 +1088,11 @@ export default function Portfolio() {
             {/* NPCIL */}
             <div className="glass exp-card reveal d2">
               <div className="exp-top">
-               <img
-  src="https://npcil.nic.in/WriteReadData/userfiles/image/Essay_Competition_npcil_logo.jpg"
-  alt="NPCIL Logo"
-  className="company-logo"
-/>
+                <img
+                  src="https://npcil.nic.in/WriteReadData/userfiles/image/Essay_Competition_npcil_logo.jpg"
+                  alt="NPCIL Logo"
+                  className="company-logo"
+                />
                 <div>
                   <div className="exp-badge">Internship · Jun 2024</div>
                   <div className="exp-role">Nuclear Power Corporation of India Limited (NPCIL) — Tarapur</div>
@@ -897,57 +1113,39 @@ export default function Portfolio() {
       <div className="divider" />
 
       {/* ══ PROJECTS ══ */}
-      <section id="projects" className="sec sec-alt">
-        <div className="s-inner">
-          <div className="s-label reveal">Things I've Built..</div>
-          <h2 className="s-title reveal"> Project <em>Work</em></h2>
-          <div className="proj-list">
-            {[
-              {
-                n: "01", cat: "Deep Learning · Security", title: "Facial Authentication System",
-                desc: "A production-grade facial authentication pipeline with multi-layered anti-spoofing. Combines MTCNN face detection with InceptionResnetV1 deep feature extraction — resisting photo and video replay attacks.",
-                pts: ["InceptionResnetV1 & MTCNN with TensorFlow anti-spoofing to prevent replay attacks", "Encrypted face embedding storage in MongoDB Atlas for privacy-safe identity data", "Registration, login, and OTP-based multi-factor authentication", "Peer-reviewed & published in IJSRD Vol.13, 2025"],
-                tech: ["Python", "TensorFlow", "MTCNN", "InceptionResnetV1", "MongoDB", "Flask"],
-                gh: "https://github.com/Janhavipatil2004", bdg: "Published\nIJSRD"
-              },
-              {
-                n: "02", cat: "Computer Vision · AgriTech", title: "LeafLens — Crop Disease Detection",
-                desc: "CNN-powered crop leaf disease detection system helping farmers identify plant diseases early and get targeted treatment recommendations. End-to-end Flask web app with an intuitive interface.",
-                pts: ["Custom CNN model for multi-class crop disease classification", "Treatment recommendation engine tied to detected disease categories", "Deployed as Flask web app with clean HTML/CSS frontend"],
-                tech: ["Python", "CNN", "TensorFlow", "Flask", "HTML/CSS"],
-                gh: "https://github.com/Janhavipatil2004"
-              },
-              {
-                n: "03", cat: "Enterprise Planning · Anaplan", title: "Supply Chain Planning Model",
-                desc: "End-to-end Anaplan supply chain planning model covering demand forecasting, inventory planning, and distribution planning with full UX pages for planners and demand managers.",
-                pts: ["Modules for demand forecasting, inventory planning & distribution", "Lists, hierarchies, modules, saved views, import/export actions", "UX pages with forecasting override functionalities"],
-                tech: ["Anaplan", "Supply Chain", "UX Pages", "Data Modeling"],
-                bdg: "Anaplan\nLevel 2"
-              },
-              // {
-              //   n: "04", cat: "Enterprise Software · NPCIL Internship", title: "Complaint Management System",
-              //   desc: "Full-featured complaint management system handling complete lifecycle — from submission to resolution — with role-based access. Built and deployed internally at NPCIL Tarapur.",
-              //   pts: ["Dual-role authentication (user & admin)", "Complaint tracking with status updates and approval workflows", "C#, ASP.NET, SQL Server — deployed in production at NPCIL"],
-              //   tech: ["C#", "ASP.NET", "SQL Server", "Authentication"],
-              //   bdg: "NPCIL\nInternship"
-              // },
-            ].map((p, i) => (
-              <div key={i} className={`glass proj-row reveal d${i + 1}`}>
-                <div className="proj-num">{p.n}</div>
-                <div>
-                  <div className="proj-cat">{p.cat}</div>
-                  <div className="proj-title">{p.title}</div>
-                  <div className="proj-desc">{p.desc}</div>
-                  <ul className="proj-pts">{p.pts.map((pt, j) => <li key={j}>{pt}</li>)}</ul>
-                  <div className="tech-tags">{p.tech.map(t => <span key={t} className="t-tag">{t}</span>)}</div>
-                </div>
-                <div className="proj-act">
-                  {p.gh && <a href={p.gh} target="_blank" className="proj-gh" title="GitHub">↗</a>}
-                  {p.bdg && <div className="proj-bdg" style={{ whiteSpace: "pre-line" }}>{p.bdg}</div>}
-                </div>
-              </div>
+      <section id="projects" className="ps-section">
+        <div className="ps-inner">
+          <div className="ps-eyebrow reveal">Portfolio</div>
+          <h2 className="ps-headline reveal">Things I've <em>Built</em></h2>
+          <p className="ps-subhead reveal">Machine learning systems, enterprise planning models, and full-stack web experiences.</p>
+
+          <div className="ps-filters reveal">
+            {CATS.map(cat => (
+              <button
+                key={cat.id}
+                className={`ps-fil${active === cat.id ? ` ps-active-${cat.id}` : ""}`}
+                onClick={() => setActive(cat.id)}
+              >
+                <span className="ps-dot" style={{ background: cat.dot }} />
+                {cat.label}
+              </button>
             ))}
           </div>
+
+          {visible.map(g => (
+            <div key={g.id} className="ps-group">
+              <div className="ps-grp-hdr reveal">
+                <span className="ps-grp-dot" style={{ background: g.dot }} />
+                <span className="ps-grp-name">{g.label}</span>
+                <div className="ps-grp-rule" />
+              </div>
+              {g.projects.map((p, i) => (
+                <div key={p.n} className={`reveal d${i + 1}`}>
+                  <ProjectCard p={p} />
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       </section>
 
@@ -964,15 +1162,79 @@ export default function Portfolio() {
           <div className="cert-cats">
             {[
               {
-                title: "Anaplan Certifications",
+                // title: "Anaplan Certifications",
                 items: [
-                  { icon: "🏅", iss: "Anaplan · Official", nm: "Professional Model Builder", yr: "2024–25", href: "https://drive.google.com/file/d/1Rvc49gLac5j5G4CP7BBuYeC0-tc3YHKH/view" },
-                  { icon: "🏅", iss: "Anaplan · Level 2", nm: "Level 2 Model Builder", yr: "2024–25", href: "https://drive.google.com/file/d/1cHi9yZrUD3NDjcsw0ywQlObo2SRcb6tR/view" },
-                  { icon: "🏅", iss: "Anaplan · Level 1", nm: "Level 1 Model Builder", yr: "2024–25", href: "https://drive.google.com/file/d/1jlzYvxQIIempf2YeOiZj_jGI7MP5peFW/view" },
-                  { icon: "📘", iss: "Anaplan · Training", nm: "The Anaplan Way", yr: "2024–25", href: "https://drive.google.com/file/d/1ZjZmF3rAnvUmNosuUPACr4vgG0-JA9H8/view" },
+
+                  // NEW CERTIFICATIONS
+
+                  {
+                    icon: "💻",
+                    iss: "Programming",
+                    nm: "Data Structures & Algorithms",
+                    yr: "2025",
+                    href: "https://drive.google.com/file/d/1OzUzBxGqlV798sCRJupC_z1XfD-DbQgV/view?usp=drive_link"
+                  },
+                  {
+                    icon: "⚡",
+                    iss: "Programming",
+                    nm: "C++ Certification",
+                    yr: "2025",
+                    href: "https://drive.google.com/file/d/1--4aQg5T0KblqpgtxgKxXP2myMyMxiZ5/view?usp=drive_link"
+                  },
+                  {
+                    icon: "🐍",
+                    iss: "Programming",
+                    nm: "Python Certification",
+                    yr: "2025",
+                    href: "https://drive.google.com/file/d/1ZbVSX61tn81ytn7yz9c0pQF9-PohCzoS/view?usp=drive_link"
+                  },
+                  {
+                    icon: "🗄️",
+                    iss: "Database",
+                    nm: "SQL Certification",
+                    yr: "2025",
+                    href: "https://drive.google.com/file/d/1vIhQuCUkuje9nTupw3reJiIk4wR1TMSK/view?usp=drive_link"
+                  },
+                  {
+                    icon: "🎨",
+                    iss: "Web Development",
+                    nm: "HTML & CSS Certification",
+                    yr: "2025",
+                    href: "https://drive.google.com/file/d/1fr-1KyMTCCIQreOuTnbsU38v3cWKZqCm/view?usp=drive_link"
+
+                  },
+                  {
+                    icon: "🏅",
+                    iss: "Anaplan · Official",
+                    nm: "Professional Model Builder",
+                    yr: "2025–26",
+                    href: "https://drive.google.com/file/d/1Rvc49gLac5j5G4CP7BBuYeC0-tc3YHKH/view"
+                  },
+                  {
+                    icon: "🏅",
+                    iss: "Anaplan · Level 2",
+                    nm: "Level 2 Model Builder",
+                    yr: "2025–26",
+                    href: "https://drive.google.com/file/d/1cHi9yZrUD3NDjcsw0ywQlObo2SRcb6tR/view"
+                  },
+                  {
+                    icon: "🏅",
+                    iss: "Anaplan · Level 1",
+                    nm: "Level 1 Model Builder",
+                    yr: "2025–26",
+                    href: "https://drive.google.com/file/d/1jlzYvxQIIempf2YeOiZj_jGI7MP5peFW/view"
+                  },
+                  {
+                    icon: "📘",
+                    iss: "Anaplan · Training",
+                    nm: "The Anaplan Way",
+                    yr: "2025–26",
+                    href: "https://drive.google.com/file/d/1ZjZmF3rAnvUmNosuUPACr4vgG0-JA9H8/view"
+                  }
+
                 ]
               },
-            
+
             ].map((cat, ci) => (
               <div key={ci} className="reveal">
                 <div className="cert-cat-title">{cat.title}</div>
@@ -1006,19 +1268,19 @@ export default function Portfolio() {
             <div className="glass resume-preview reveal">
               <div className="resume-icon">📄</div>
               <div className="resume-preview-title">Janhavi_R_Patil_Resume_2026.pdf</div>
-        <div className="resume-pdf-preview">
-  <iframe
-    src="/Janhavi_R_Patil_Resume_2026.pdf"
-    title="Resume Preview"
-    width="100%"
-    height="500px"
-    style={{
-      border: "none",
-      borderRadius: "14px",
-      overflow: "hidden"
-    }}
-  />
-</div>
+              <div className="resume-pdf-preview">
+                <iframe
+                  src="/Janhavi_R_Patil_Resume_2026.pdf"
+                  title="Resume Preview"
+                  width="100%"
+                  height="500px"
+                  style={{
+                    border: "none",
+                    borderRadius: "14px",
+                    overflow: "hidden"
+                  }}
+                />
+              </div>
             </div>
             <div className="resume-info reveal d2">
               <h3>One Page. <em>Full Story.</em></h3>
